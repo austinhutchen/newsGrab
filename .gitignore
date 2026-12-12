@@ -43,4 +43,4 @@ Thumbs.db
 
 # keys
 key.ts
-src/app/query.sh
+src/app/query.js
