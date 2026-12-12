@@ -26,7 +26,7 @@ function render( String title, String image, String description, String country,
 
 */
 let x:number =0;
-const response:String = await fetch('https://api.apilayer.net/mediastack/v1/news?access_key=&123456789&limit=50&offset=0&languages=fr');
+const response:String = await fetch('https://api.apilayer.net/mediastack/v1/news?access_key=82ef9b8ab5516e1c8145b9a74ef67f3f&limit=50&offset=0&languages=fr');
 const res:JSON = await response.json();
 while(x<50){
 console.log(x);
