@@ -1,5 +1,5 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
+/src/app/\
 # Compiled output
 /dist
 /tmp
@@ -42,4 +42,4 @@ testem.log
 Thumbs.db
 
 # keys
-key.ts
+/src/app/keys.ts

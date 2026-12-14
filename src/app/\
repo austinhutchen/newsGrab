@@ -1,0 +1,41 @@
+
+
+
+
+export class query{
+limit:number = 50;
+offset:number = 3;
+language: String = 'fr';
+localKey: String = 'd5f2a67879c82464f130b2476e0c9ca7';
+countries: String ='fr,us,il,eg,za,ae';
+  async getNewsData():JSON{
+let x:number = 0;
+const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+this.localKey+'&limit='+this.limit.toString()+'&offset='+this.offset.toString()+'&languages='+this.language+'&country='+this.countries;
+   const response:String = await fetch(url);
+   const res:JSON = await response.json();
+  while(x<this.limit){
+  console.log(x);
+  console.log(res.data[x]);
+  x+=1;
+  }
+   return res;
+  }
+
+
+
+
+
+
+
+}
+
+
+const q:query = new query();
+const z:JSON =q.getNewsData();
+
+
+
+
+
+
+
