@@ -1,15 +1,17 @@
-import {keys} from 'keys';
-
-
+import {keys} from '../keys.ts';
 
 export class query{
-limit:number = 100;
+
+
+  limit:number = 100;
 offset:number = 3;
 language: String = 'fr';
+k:keys = new keys();
 
   async getNewsData():JSON{
 let x:number = 0;
-const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+keys.reqKey+'&limit='+this.limit.toString()+'&offset='+this.offset.toString()+'&languages='+this.language;
+const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+this.k.reqKey+'&limit='+this.limit.toString()+'&offset='+this.offset.toString()+'&languages='+this.language;
+
    const response:String = await fetch(url);
    const res:JSON = await response.json();
   while(x<this.limit){
@@ -23,14 +25,11 @@ const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+key
 
 
 
-
-
-
 }
 
 
 const q:query = new query();
-const z:JSON =q.getNewsData();
+const z:JSON = q.getNewsData();
 
 
 
