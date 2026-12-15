@@ -24,7 +24,7 @@ const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+thi
   console.log(this.c.get(x.toString()));
   x+=1;
   }
-  delete this.news;
+  this.news.data = delete this.news.data;
   this.news=null;
   }
 }
