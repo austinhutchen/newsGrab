@@ -11,7 +11,7 @@ limit = 100;
 offset=0;
 language = 'fr';
 k = new keys();
-
+i:number = 0;
   async getNewsData(){
 let x:number = 0;
 const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+this.k.reqKey+'&limit='+this.limit.toString()+'&offset='+this.offset.toString()+'&languages='+this.language;
