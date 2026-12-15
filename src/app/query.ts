@@ -22,6 +22,7 @@ let c:Cache = new Cache(10 * 1000,"news.JSON");
   console.log(this.news.data[x]);
   c.put(x.toString(), this.news.data[x]);
   x+=1;
+  c.put(x.toString(),'\n');
   }
   }
 }
