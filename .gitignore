@@ -42,4 +42,4 @@ Thumbs.db
 
 # keys
 /src/keys.ts
-src/app/news.JSON
+news.JSON
