@@ -19,11 +19,13 @@ let x:number = 0;
 const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+this.k.reqKey+'&limit='+this.limit.toString()+'&offset='+this.offset.toString()+'&languages='+this.language;
    this.news = await ((await fetch(url)).json());
    while(x<this.limit){
-  console.log(x);
-  console.log(this.news.data[x]);
   this.c.put(x.toString(), this.news.data[x]);
+     console.log(x);
+  console.log(this.c.get(x.toString()));
   x+=1;
   }
+  delete this.news;
+  this.news=null;
   }
 }
 
