@@ -42,4 +42,6 @@ Thumbs.db
 
 # keys
 /src/keys.ts
+# cache
 news.JSON
+images.JSON
