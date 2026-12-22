@@ -1,6 +1,6 @@
 # A news interface for displaying news data available from API forks across the web.
 # NewsGrab
-Special thanks goes to github user golanpiyush at https://github.com/golanpiyush for the yt-flutter-musicapi library that allow for music fetching and streaming with a simple API interface.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.1.6.
 
 ## Development server
