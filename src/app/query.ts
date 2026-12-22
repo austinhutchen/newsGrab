@@ -15,6 +15,7 @@ language = 'fr';
 k = new keys();
 c= new Cache(10 * 1000, "news.JSON");
 i = new Cache(10 * 1000, "images.JSON");
+
   async getNewsData(){
 let x:number = 0;
 
@@ -52,12 +53,14 @@ x+=1;
 return images;
   }
 
+constructor(){
+console.log('init class');
+}
 }
 
 const q:query = new query();
 await q.getNewsData();
 await q.getImageData();
-
 
 
 
