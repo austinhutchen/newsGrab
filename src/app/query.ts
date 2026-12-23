@@ -15,10 +15,8 @@ language = 'fr';
 k = new keys();
 c= new Cache(10 * 1000, "news.JSON");
 i = new Cache(10 * 1000, "images.JSON");
-
   async getNewsData(){
 let x:number = 0;
-
 const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+this.k.reqKey+'&limit='+this.limit.toString()+'&offset='+this.offset.toString()+'&languages='+this.language;
    this.news = await ((await fetch(url)).json());
    while(x<this.limit){
@@ -33,9 +31,9 @@ const url:String = 'https://api.apilayer.net/mediastack/v1/news?access_key='+thi
   }
 
   async getImageData():Blob[]{
-let images:Blob[100];
-    let x:Number =0;
+let x:Number =0;
 let s: JSON;
+const images:Blob[100] = [];
 while(x<this.limit){
 s = this.i.get(x.toString());
 console.log('downloading:', s);
@@ -44,8 +42,7 @@ console.log('cannot fetch undefined');
 }
 else{
   const res: Blob = await fetch(s);
-  console.log( res);
-/*  images[x] = res; */
+images.push(res);
 }
 
 x+=1;
@@ -60,7 +57,12 @@ console.log('init class');
 
 const q:query = new query();
 await q.getNewsData();
-await q.getImageData();
+const images:Blob[q.limit] = await q.getImageData();
+let counter:number = 0;
+while(counter< 100){
+console.log(images[counter]);
+counter+=1;
+}
 
 
 
